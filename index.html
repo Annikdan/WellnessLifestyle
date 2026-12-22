@@ -4,25 +4,97 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Basic responsive page starter with semantic HTML, modern CSS, and accessibility-friendly patterns.">
-    <title>Basic Responsive Page</title>
+    <meta name="description" content="A wellness community for girls beginning their fitness and healthy lifestyle journey">
+    <title>Home  |  Fit Wellness Lifestyle</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
-        <!-- add site wide header content here -->
+        <a class="logo" href="index.html">Fit Wellness Lifestyle</a>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="nutrition.html">Nutrition</a></li>
+                <li><a href="workout.html">Workouts</a></li>
+                <li><a href="relaxation.html">Relaxation</a></li>
+                <li><a href="wellness.html">Wellness Tips</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main id="main" tabindex="-1">
-        <!-- add main page content here -->
-        <p>This page is intentionally blank. Replace this paragraph with your own content.</p>
+        <section class="hero">
+            <h1>Become the Best Version of Yourself</h1>
+            <p>Your Wellness journey starts here. Discover simple ways to move your body, nourish your mind, and build healthy habits at your own pace.</p>
+            <img src="images/home/wellness.jpg" alt="Women enjoying a healthy lifestyle.">
+            <a class="button" href="#Explore">Start Your Journey</a>
+        </section>
+        <section id="About" class="about">
+            <h2>About Our Community</h2>
+            <p>Fit Wellness Lifestyle was created to empower girls who are beginning their wellness journey.</p>
+            <p>Our goal is to provide a welcoming and supportive space where you can learn about fitness, nutrition, relaxation, and self-care without feeling overwhelmed or pressured to be perfect.</p>
+            <p>We believe wellness is about feeling stronger, happier, and more confident in yourself, one small step at a time.</p>
+            <img src="images/home/home-about.jpg" alt="Community of girls supporting each other in wellness.">
+        </section>
+        <section id="Explore" class="explore">
+            <h2>Explore Your Wellness Journey</h2>
+            <p>Find the guidance you need to create a healthier and more balanced lifestyle.</p>
+            <div class="card-container">
+                <article class="card">
+                    <img src="images/home/nutrition.jpg" alt="Healthy and nutritious meals.">
+                    <h3>Nutrition Guide</h3>
+                    <p>Learn how to nourish your body with balanced meals and simple healthy eating habits.</p>
+                    <a class="button" href="nutrition.html">Explore Nutrition</a>
+                </article>
+                <article class="card">
+                    <img src="images/home/workouts.jpg" alt="Beginner fitness exercises.">
+                    <h3>Workout Routines</h3>
+                    <p>Discover beginner-friendly exercises and weekly workout routines to build strength and confidence.</p>
+                    <a class="button" href="workout.html">Start Moving</a>
+                </article>
+                <article class="card">
+                    <img src="images/home/relaxation.jpg" alt="Relaxation and meditation.">
+                    <h3>Relaxation</h3>
+                    <p>Take time for yourself with relaxation techniques, mindfulness, and stress management practices.</p>
+                    <a class="button" href="relaxation.html">Find your Balance</a>
+                </article>
+                <article class="card">
+                    <img src="images/home/wellnesstips.jpg" alt="Daily self-care essentials.">
+                    <h3>Wellness Tips</h3>
+                    <p>Discover daily habits, motivation, and self-care tips to support your physical and emotional well-being.</p>
+                    <a class="button" href="wellness.html">Discover More</a>
+                </article>
+            </div>
+        </section>
+        <section class="motivation">
+            <h2>Progress, Not Perfection</h2>
+            <p>Every small step counts. You don't have to have everything figured out to begin. Celebrate your progress, trust your journey, and remember that wellness looks different for everyone.</p>
+            <p>Together, we grow stronger.</p>
+        </section>
+        <!-- NEXT PAGE BUTTON -->
+
+<nav class="page-navigation" aria-label="Page navigation">
+    <a class="button next" href="about.html">
+    Next: About Us &rarr;
+</a>
+
+</nav>
     </main>
 
     <footer class="site-footer">
-        <!-- add site-wide footer content here -->
+        <h2>Fit Wellness Lifestyle</h2>
+        <p>Move. Nourish. Relax. Grow.</p>
+        <p>Created for girls, inspired by wellness.</p>
+        <p>&copy; 2026 Fit Wellness Lifestyle.</p>
+        <p class="media-credit">
+    All images were generated using OpenAI's ChatGPT
+    specifically for the Fit Wellness Lifestyle project.
+</p>
     </footer>
 
     <!-- Leave this as the last thing before the closing /body tag -->

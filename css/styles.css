@@ -1,48 +1,35 @@
-/* 
-NOTE: A very minimal normalize set of styles is added. You can delete this if you are normalizing in another way.
 
-CSS has also been added for the skip link. Skip links are a good accessibility feature. 
-*/
+/* =========================================
+   FIT WELLNESS LIFESTYLE
+   Main Website Stylesheet
+   ========================================= */
 
-/* ================================
-   Minimal Normalize
-   Focus: layout consistency, box sizing, and responsive media.
-   ================================ */
 
-/* 1. Use border-box for everything
-   ----------------------------------
-   Makes sizing predictable: padding and border are included in the width and height.
-*/
+/* =========================================
+   1. MINIMAL NORMALIZE
+   ========================================= */
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-/* 2. Remove default body margin
-   ----------------------------------
-   Browsers add margin around <body>.
-   Clearing it gives clean layout control.
-   Remember to add it back to your design if it needs it!
-*/
-body {
-    margin: 0;
+html {
+    scroll-behavior: smooth;
 }
 
-/* 3. Inherit fonts for SVG text
-   ----------------------------------
-   Helpful when using <svg> icons with text, without forcing a browser default font.
-*/
+body {
+    margin: 0;
+    background-color: var(--primary-background);
+    color: var(--primary-text);
+    font-family: var(--base-family);
+    line-height: var(--line-height-base);
+}
+
 svg {
     font: inherit;
 }
-
-/* 4. Remove Gap below media
-   ----------------------------------
-   Remove the gap between audio, canvas, iframes,
-   images, videos and the bottom of their containers:
-   https://github.com/h5bp/html5-boilerplate/issues/440
- */
 
 audio,
 canvas,
@@ -53,13 +40,16 @@ video {
     vertical-align: middle;
 }
 
-/* 
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
-/* ==============================================================================
-    Skip link for keyboard accessibility 
-    The default styling hides this with transform and then shows it when it gets keyboard focus. 
-    You can change the colors padding etc. as you like.
-    ============================================================================= */
+
+/* =========================================
+   2. ACCESSIBILITY - SKIP LINK
+   ========================================= */
 
 .skip-link {
     position: absolute;
@@ -68,14 +58,899 @@ video {
     transform: translateY(-100%);
     z-index: 1000;
     padding: 0.5rem 1rem;
-    background-color: Canvas;
-    color: LinkText;
+    background-color: var(--primary-text);
+    color: white;
 }
 
 .skip-link:focus {
     transform: translateY(0);
 }
 
-/* ==============================================================================
-    Add your CSS here 
-    ============================================================================= */
+
+/* =========================================
+   3. TYPOGRAPHY
+   ========================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--headings-family);
+    color: var(--primary-text);
+    line-height: var(--line-height-headings);
+}
+
+h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    margin-bottom: var(--space-4);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: var(--space-6);
+}
+
+h3 {
+    font-size: var(--text-size-xl);
+    margin-bottom: var(--space-3);
+}
+
+p {
+    line-height: 1.8;
+    margin-bottom: var(--space-4);
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   4. HEADER AND LOGO
+   ========================================= */
+
+.site-header {
+    background-color: var(--nav-background);
+    padding: 25px 5%;
+    border-bottom: 1px solid var(--secondary-300);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.logo,
+.site-title {
+    font-family: var(--headings-family);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: var(--headings-weight);
+    color: var(--brand-600);
+    text-decoration: none;
+}
+
+.logo:hover,
+.site-title:hover {
+    color: var(--primary-text);
+}
+
+
+/* =========================================
+   5. MAIN NAVIGATION
+   ========================================= */
+
+.site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.site-header nav a {
+    font-family: var(--base-family);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--nav-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-header nav a:hover {
+    color: var(--primary-text);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.site-header nav a[aria-current="page"] {
+    color: var(--primary-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+/* =========================================
+   6. MAIN PAGE LAYOUT
+   ========================================= */
+
+main {
+    width: 100%;
+    margin: 0 auto;
+}
+
+main > section {
+    padding: var(--section-spacing) 6%;
+    scroll-margin-top: 20px;
+}
+
+main > section > h2 {
+    text-align: center;
+}
+
+main > section > p {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+
+/* =========================================
+   7. HERO SECTIONS
+   Used on all five pages
+   ========================================= */
+
+.hero {
+    background-color: var(--alternate-background);
+    text-align: center;
+    padding: 70px 8%;
+}
+
+.hero h1 {
+    color: var(--primary-text);
+}
+
+.hero h2 {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    color: var(--brand-600);
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    color: var(--alternate-text);
+}
+
+.hero img {
+    width: 100%;
+    max-width: 950px;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: var(--radius-large);
+    margin: 35px auto 0;
+}
+
+
+/* =========================================
+   8. ABOUT SECTION
+   ========================================= */
+
+.about {
+    background-color: var(--primary-background);
+    text-align: center;
+}
+
+.about img {
+    width: 100%;
+    max-width: 650px;
+    border-radius: var(--radius-large);
+    margin: 30px auto;
+}
+
+
+/* =========================================
+   9. CARD CONTAINERS
+   Responsive grid for all pages
+   ========================================= */
+
+.card-container {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+
+    gap: 25px;
+
+    max-width: var(--page-width);
+    margin: 35px auto 0;
+    align-items: stretch;
+}
+
+
+/* =========================================
+   10. INDIVIDUAL CARDS
+   ========================================= */
+
+.card,
+.card:has(> img) {
+    background-color: var(--card-background);
+    color: var(--card-text);
+
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-large);
+
+    padding: 25px;
+    box-shadow: var(--box-shadow);
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(104, 47, 69, 0.15);
+}
+
+.card h2,
+.card h3 {
+    color: var(--card-heading);
+    text-align: center;
+}
+
+.card p {
+    color: var(--primary-text);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+
+    border-radius: var(--radius-small);
+    margin-bottom: 20px;
+}
+
+.card ul,
+.card ol {
+    padding-left: 22px;
+    margin-top: 10px;
+}
+
+.card li {
+    margin-bottom: 8px;
+}
+
+.card .button {
+    margin-top: auto;
+    align-self: center;
+}
+
+.card-content {
+    padding: 0;
+}
+
+
+/* =========================================
+   11. HOME PAGE
+   ========================================= */
+
+.explore {
+    background-color: var(--alternate-background);
+}
+
+.explore .card {
+    background-color: var(--primary-background);
+    text-align: center;
+}
+
+
+/* =========================================
+   12. NUTRITION PAGE
+   ========================================= */
+
+.nutrition-basics {
+    background-color: var(--primary-background);
+}
+
+.meal-ideas {
+    background-color: var(--alternate-background);
+}
+
+.healthy-habits {
+    background-color: var(--accent-200);
+}
+
+.healthy-habits ul {
+    max-width: 750px;
+    margin: 25px auto;
+    padding-left: 25px;
+}
+
+.healthy-habits li {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   13. WORKOUT PAGE
+   ========================================= */
+
+.weekly-workout {
+    background-color: var(--primary-background);
+}
+
+.weekly-workout .card {
+    background-color: var(--secondary-100);
+}
+
+.exercise-guide {
+    background-color: var(--alternate-background);
+}
+
+.exercise-guide .card {
+    background-color: var(--primary-background);
+}
+
+.exercise-guide .card img {
+    object-fit: contain;
+    background-color: white;
+    height: 250px;
+}
+
+.fitness-tips {
+    background-color: var(--accent-200);
+}
+
+.fitness-tips ul {
+    max-width: 750px;
+    margin: 25px auto;
+    padding-left: 25px;
+}
+
+.fitness-tips li {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   14. RELAXATION PAGE
+   ========================================= */
+
+.relaxation-benefits {
+    background-color: var(--primary-background);
+}
+
+.relaxation-techniques {
+    background-color: var(--alternate-background);
+}
+
+.relaxation-techniques .card {
+    background-color: var(--primary-background);
+}
+
+.daily-relaxation {
+    background-color: var(--primary-background);
+}
+
+.daily-relaxation .card {
+    background-color: var(--secondary-100);
+}
+
+
+/* =========================================
+   15. VIDEO TUTORIAL
+   ========================================= */
+
+.video-tutorial {
+    background-color: var(--accent-200);
+    text-align: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+
+    margin: 35px auto 0;
+
+    border-radius: var(--radius-large);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* =========================================
+   16. WELLNESS TIPS PAGE
+   ========================================= */
+
+.daily-habits {
+    background-color: var(--primary-background);
+}
+
+.self-care {
+    background-color: var(--alternate-background);
+}
+
+.self-care .card {
+    background-color: var(--primary-background);
+}
+
+.positive-mindset {
+    background-color: var(--primary-background);
+}
+
+.affirmations {
+    background-color: var(--alternate-background);
+}
+
+.affirmations .card {
+    background-color: var(--primary-background);
+    text-align: center;
+    justify-content: center;
+    min-height: 130px;
+}
+
+.affirmations .card p {
+    font-family: var(--headings-family);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+
+/* =========================================
+   17. INTERACTIVE WELLNESS CHECKLIST
+   ========================================= */
+
+.wellness-checklist {
+    background-color: var(--accent-200);
+}
+
+.checklist {
+    max-width: 700px;
+    margin: 30px auto 0;
+
+    background-color: var(--primary-background);
+    padding: 30px;
+
+    border-radius: var(--radius-large);
+    box-shadow: var(--box-shadow);
+}
+
+.checklist label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 5px;
+    border-bottom: 1px solid var(--secondary-300);
+
+    cursor: pointer;
+}
+
+.checklist label:last-child {
+    border-bottom: none;
+}
+
+.checklist input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+
+    accent-color: var(--primary-text);
+    cursor: pointer;
+}
+
+.checklist label:has(input:checked) {
+    text-decoration: line-through;
+    color: var(--neutral-700);
+}
+
+
+/* =========================================
+   18. MOTIVATIONAL SECTIONS
+   ========================================= */
+
+.motivation {
+    background-color: var(--brand-600);
+    color: var(--greyscale-100);
+    text-align: center;
+}
+
+.motivation h2,
+.motivation h3,
+.motivation p {
+    color: var(--greyscale-100);
+}
+
+.motivation h3 {
+    margin-top: 30px;
+}
+
+.motivation img {
+    width: 100%;
+    max-width: 650px;
+    border-radius: var(--radius-large);
+    margin: 30px auto 0;
+}
+
+
+/* =========================================
+   19. BUTTONS
+   ========================================= */
+
+.button,
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--button-background);
+    color: var(--button-text);
+
+    font-family: var(--base-family);
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    padding: 13px 24px;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.button:hover,
+button:hover {
+    background-color: var(--button-hover-background);
+    color: var(--button-hover-text);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   20. PREVIOUS AND NEXT BUTTONS
+   ========================================= */
+
+.page-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.page-navigation .next {
+    margin-left: auto;
+}
+
+.page-navigation .previous {
+    margin-right: auto;
+}
+
+
+/* =========================================
+   21. FOOTER
+   ========================================= */
+
+.site-footer {
+    background-color: var(--alternate-background);
+    color: var(--primary-text);
+
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 0;
+
+    border-top: 1px solid var(--secondary-300);
+}
+
+.site-footer h2 {
+    font-family: var(--headings-family);
+    color: var(--brand-600);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   22. TABLET RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .site-header nav ul {
+        gap: 15px;
+    }
+
+    .card-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 50px 6%;
+    }
+
+}
+
+
+/* =========================================
+   23. MOBILE RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        padding: 20px 15px;
+    }
+
+    .logo,
+    .site-title {
+        font-size: 1.9rem;
+    }
+
+    .site-header nav ul {
+        gap: 12px 18px;
+    }
+
+    .site-header nav a {
+        font-size: 0.85rem;
+    }
+
+    main > section {
+        padding: 35px 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero h2 {
+        font-size: 1.6rem;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card img {
+        height: 200px;
+    }
+
+    .hero img {
+        max-height: 300px;
+    }
+
+    .checklist {
+        padding: 20px;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+
+    .page-navigation .button {
+        width: 100%;
+        margin: 0;
+    }
+
+    .site-footer h2 {
+        font-size: 1.7rem;
+    }
+
+}
+
+
+/* =========================================
+   24. REDUCED MOTION ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .card:hover,
+    .button:hover,
+    button:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================================
+   END OF STYLESHEET
+   ========================================= */
+/* =========================================
+   HOMEPAGE CARD IMPROVEMENTS
+   ========================================= */
+
+.explore .card {
+    padding: 20px;
+    overflow: hidden;
+}
+
+.explore .card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius-small);
+    margin-bottom: 20px;
+}
+
+.explore .card h3 {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.explore .card p {
+    margin-bottom: 25px;
+}
+
+.card a.button {
+    color: var(--button-text);
+    background-color: var(--button-background);
+    margin-top: auto;
+}
+
+.card a.button:hover {
+    color: var(--button-hover-text);
+    background-color: var(--button-hover-background);
+}
+/* WORKOUT EXERCISE GUIDE IMPROVEMENTS */
+
+.exercise-guide .card-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.exercise-guide .card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: var(--radius-small);
+}
+
+.exercise-guide .card {
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .exercise-guide .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .exercise-guide .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* RELAXATION VIDEO */
+
+.video-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+.video-container iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: var(--radius-large);
+}
+/* =========================================
+   25. FINAL ACCESSIBILITY AND LAYOUT
+   ========================================= */
+
+/* Main page grid layout */
+
+main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Visible keyboard focus */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+iframe:focus-visible {
+    outline: 3px solid var(--primary-text);
+    outline-offset: 4px;
+}
+
+/* Comfortable reading width */
+
+main > section > p {
+    max-width: 65ch;
+}
+
+/* Keep checked checklist text readable */
+
+.checklist label:has(input:checked) {
+    color: var(--primary-text);
+    text-decoration: line-through;
+}
+
+/* Improve mobile navigation readability */
+
+@media (max-width: 600px) {
+
+    .site-header nav a {
+        font-size: 1rem;
+        display: inline-block;
+        padding: 8px 4px;
+    }
+
+}
+/* MEDIA CREDITS */
+
+.media-credit {
+    font-size: 0.85rem;
+    color: var(--primary-text);
+    max-width: 65ch;
+    margin: 15px auto;
+    line-height: 1.6;
+}
+/* HERO BUTTON SPACING */
+.hero > .button {
+    margin-top: 20px;
+}
